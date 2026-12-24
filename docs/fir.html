@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism.min.css" rel="stylesheet" />
+        <link href="assets/css/styles.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/prism.min.js"></script>
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-SC7DNE9Z34"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-SC7DNE9Z34');
+        </script>
+        <script type="text/javascript" async
+            src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+        </script>
+		<script type="text/x-mathjax-config">
+			MathJax.Hub.Config({
+				TeX: {
+				equationNumbers: { autoNumber: "AMS" },
+					tagSide: "right"
+				},
+				tex2jax: {
+					inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+					displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+					processEscapes: true
+				}
+			});
+			MathJax.Hub.Register.StartupHook("TeX AMSmath Ready", function () {
+				MathJax.InputJax.TeX.Stack.Item.AMSarray.Augment({
+					clearTag() {
+						if (!this.global.notags) {
+							this.super(arguments).clearTag.call(this);
+						}
+					}
+				});
+			});
+		</script>
+        <title>Finite Impulse Response (FIR)</title>
+    </head>
+    <body>
+        <header>
+            <h1 class="header-title">Dan's Blog</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Posts</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+        </header>
+        <article>
+            <h1>Finite Impulse Response (FIR)</h1>
+            <time datetime="2026-12-24">24.12.2026</time>
+            <h3>Definition</h3>
+            <p>For input signal $x\left[n\right]$, the output produced by $N$:th order finite impulse response (FIR) filter is defined as</p>
+\[\begin{equation}
+y\left[n\right]=\sum_{i=0}^Nb_ix\left[n-i\right],
+\end{equation}\]
+    <p>where $b_i$ is the $i$:th value of the FIR filter's impulse response. The response has non-zero values over a finite range, and can also be expressed as</p>
+\[\begin{equation}
+h\left[n\right]=\sum_{i=0}^Nb_i\delta\left[n-i\right]=\begin{cases} b_n, &amp; 0\leq n\leq N \\ 0, &amp; \mathrm{otherwise} \end{cases}.
+\end{equation}\]
+            <p>By using the convolution theorem, we obtain</p>
+\[\begin{equation}\label{eq:2}
+\begin{split}
+y\left[n\right]&amp;=\sum_{i=0}^Nh\left[i\right]x\left[n-i\right]=h\left[n\right]*x\left[n\right]=\mathcal{F}^{-1}\left\{\mathcal{F}\left\{h\right\}\cdot\mathcal{F}\left\{x\right\}\right\}\\
+&amp;=\mathcal{F}^{-1}\left\{H(\omega)\cdot X(\omega)\right\}\\
+\Rightarrow\mathcal{F}\left\{y\right\}&amp;=Y(\omega)=H(\omega)\cdot X(\omega),
+\end{split}
+\end{equation}\]
+            <p>where $\mathcal{F}$ and $\mathcal{F}^{-1}$ are the Fourier transform and its inverse respectively. The Fourier transform of $y\left[n\right]$ provides a more intuitive angle on the role $h\left[n\right]$ has. For example, by picking a $h\left[n\right]$ for which</p>
+\[\begin{equation}
+H(\omega)=\begin{cases}1, &amp; 0\leq\omega\leq\omega_\mathrm{cutoff} \\ 0, &amp; \mathrm{otherwise} \end{cases},
+\end{equation}\]
+            <p>the FIR filter becomes a low-pass filter which filters out frequencies higher than $\omega_\mathrm{cutoff}$ from the input signal (This exact $H(\omega)$ is an ideal version of a low-pass filter and can not actually be obtained with any $h\left[n\right]$).</p>
+            <h3>Example</h3>
+            <p>Let us define a FIR filter with $N=9$ and</p>
+\[\begin{equation}
+b_i=\frac{1}{N+1}=\frac{1}{10},
+\end{equation}\]
+            <p>which gives us</p>
+\[\begin{equation}
+H(\omega)=\sum_{n=0}^Nh\left[n\right]\cdot e^{-i\omega n}=\sum_{n=0}^Ne^{-i\omega n}=\sum_{n=0}^{9}e^{-i\omega n}.
+\end{equation}\]
+<p>The magnitude of $H(\omega)$ is shown in Figure 1. It can be seen that, as $|\omega|$ increases, the magnitude trends towards smaller values. Thus values of $Y(\omega)=X(\omega)\cdot H(\omega)$ also trend torwards zero as $|\omega|$ increases, filtering out the higher frequency elements of the original signal. Figure 2 shows an input signal and the output signal once the FIR filter is applied. The input signal was chosen so that it has a low frequency term $\cos\left(\frac{\pi}{25}n\right)$ and a high frequency term $\cos\left(\frac{5}{2}n\right)$. By looking at Figure 1 we see that around the frequency ($\omega\approx0.1$) of the low frequency term the magnitude is near 10, whereas for the frequency of the higher frequency term $(\omega=\frac{5}{2})$ the magnitude is near zero. This indicates that only the lower frequency term in the input signal is preserved in output $y\left[n\right]$, and the higher frequency term is filtered out. By looking at Figure 2 we observe that this statement holds true.</p>
+            <figure>
+                <img src="assets/img/freq_response.svg"></img>
+                <figcaption><b>Figure 1</b>: Frequency response $H(\omega)$ of the example FIR filter.</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/img/lowpass.svg"></img>
+                <figcaption><b>Figure 2</b>: The example FIR filter in action.</figcaption>
+            </figure>
+        </article>
+        <footer>
+            <p>In this blog you can find posts about projects I have been working on.</p>
+            <ul>
+                <li><a href="https://github.com/dannasman">GitHub</a></li>
+                <li>dan.nasman@gmail.com</li>
+            </ul>
+        </footer>
+    </body>
+</html>
