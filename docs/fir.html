@@ -87,7 +87,7 @@ H(\omega)=\sum_{n=0}^Nh\left[n\right]\cdot e^{-i\omega n}=\sum_{n=0}^Ne^{-i\omeg
 <p>The magnitude of $H(\omega)$ is shown in Figure 1. It can be seen that, as $|\omega|$ increases, the magnitude trends towards smaller values. Thus values of $Y(\omega)=X(\omega)\cdot H(\omega)$ also trend torwards zero as $|\omega|$ increases, filtering out the higher frequency elements of the original signal. Figure 2 shows an input signal and the output signal once the FIR filter is applied. The input signal was chosen so that it has a low frequency term $\cos\left(\frac{\pi}{25}n\right)$ and a high frequency term $\cos\left(\frac{5}{2}n\right)$. By looking at Figure 1 we see that around the frequency ($\omega\approx0.1$) of the low frequency term the magnitude is near 10, whereas for the frequency of the higher frequency term $(\omega=\frac{5}{2})$ the magnitude is near zero. This indicates that only the lower frequency term in the input signal is preserved in output $y\left[n\right]$, and the higher frequency term is filtered out. By looking at Figure 2 we observe that this statement holds true.</p>
             <figure>
                 <img src="assets/img/freq_response.svg"></img>
-                <figcaption><b>Figure 1</b>: Frequency response $H(\omega)$ of the example FIR filter.</figcaption>
+                <figcaption><b>Figure 1</b>: Frequency response magnitude $|H(\omega)|$ of the example FIR filter.</figcaption>
             </figure>
             <figure>
                 <img src="assets/img/lowpass.svg"></img>
